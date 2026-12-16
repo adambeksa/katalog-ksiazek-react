@@ -2,7 +2,15 @@ import { Link } from "react-router-dom";
 import "./ProductBox.scss";
 import { Product } from "../../../domain/Product";
 import { ROUTES } from "../../../../../routes";
-import { memo } from "react";
+import { memo, type SyntheticEvent } from "react";
+
+// Transparent pixel: on a broken cover the tinted .product-box__image background shows instead
+const EMPTY_IMAGE =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+const handleImageError = (event: SyntheticEvent<HTMLImageElement>) => {
+  if (event.currentTarget.src !== EMPTY_IMAGE) event.currentTarget.src = EMPTY_IMAGE;
+};
 
 interface ProductBoxProps {
   product: Product;
@@ -23,6 +31,9 @@ function ProductBox({ product }: ProductBoxProps) {
         className="product-box__image"
         src={product.image}
         alt={product.name}
+        loading="lazy"
+        decoding="async"
+        onError={handleImageError}
       />
       <div className="product-box__info">
         <h3 className="product-box__title">{product.name}</h3>
